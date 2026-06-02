@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Albert Akuamoah | Frontend Developer & IT Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#04040c;--bg2:#080816;--bg3:#0d0d22;
+  --teal:#00f5d4;--gold:#f5c518;--pink:#ff6b9d;
+  --text:#e8e8f4;--muted:#6b6b9a;--border:#1a1a3a;
+  --card:#0c0c20;--card2:#10102a;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--teal);border-radius:2px}
+::selection{background:var(--teal);color:var(--bg)}
+.syne{font-family:'Syne',sans-serif}
+.mono{font-family:'Space Mono',monospace}
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes glitch1{0%,100%{clip-path:inset(0 0 95% 0)}20%{clip-path:inset(0 0 60% 0)}40%{clip-path:inset(30% 0 50% 0)}60%{clip-path:inset(80% 0 5% 0)}80%{clip-path:inset(50% 0 30% 0)}}
+@keyframes glitch2{0%,100%{clip-path:inset(90% 0 0 0);transform:translateX(-4px)}20%{clip-path:inset(60% 0 20% 0);transform:translateX(4px)}40%{clip-path:inset(40% 0 40% 0);transform:translateX(-2px)}60%{clip-path:inset(10% 0 80% 0);transform:translateX(2px)}80%{clip-path:inset(20% 0 60% 0);transform:translateX(-4px)}}
+@keyframes pulse{0%,100%{opacity:0.6;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes floatY{0%,100%{transform:translateY(0px)}50%{transform:translateY(-18px)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes countUp{from{opacity:0;transform:scale(0.7)}to{opacity:1;transform:scale(1)}}
+@keyframes orbit{from{transform:rotate(0deg) translateX(130px) rotate(0deg)}to{transform:rotate(360deg) translateX(130px) rotate(-360deg)}}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-50px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(50px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+/* ── MOBILE MENU ── */
+.mobile-menu-btn{display:none;background:none;border:none;cursor:pointer;padding:8px;color:var(--text);flex-direction:column;gap:5px;z-index:910}
+.mobile-menu-btn span{display:block;width:24px;height:2px;background:currentColor;transition:all 0.3s ease;border-radius:2px}
+.mobile-menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.mobile-menu-btn.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.mobile-menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-nav-overlay{display:none;position:fixed;inset:0;background:rgba(4,4,12,0.97);z-index:905;flex-direction:column;align-items:center;justify-content:center;gap:2rem;backdrop-filter:blur(16px)}
+.mobile-nav-overlay.open{display:flex}
+.mobile-nav-overlay a{color:var(--muted);text-decoration:none;font-size:1.5rem;font-family:'Space Mono',monospace;letter-spacing:0.1em;transition:color 0.2s}
+.mobile-nav-overlay a:hover{color:var(--teal)}
+
+/* ── RESPONSIVE BREAKPOINTS ── */
+@media(max-width:900px){
+  .desktop-nav-links{display:none!important}
+  .mobile-menu-btn{display:flex!important}
+  .hire-me-btn{display:none!important}
+}
+@media(max-width:768px){
+  .grid-2col{grid-template-columns:1fr!important}
+  .grid-3col{grid-template-columns:1fr!important}
+  .grid-4col{grid-template-columns:1fr 1fr!important}
+  .grid-2col-contact{grid-template-columns:1fr!important}
+  .gap-5rem{gap:2.5rem!important}
+  .hero-pad{padding:0 1.25rem!important}
+  .section-pad{padding:4rem 1.25rem!important}
+  .about-img{max-width:220px!important;margin:0 auto!important}
+  .stats-grid{grid-template-columns:1fr 1fr!important}
+  .skills-tabs{flex-wrap:wrap!important;width:100%!important}
+  .skills-tabs button{flex:1!important;min-width:80px!important;padding:8px 12px!important;font-size:0.75rem!important}
+  .contact-grid{grid-template-columns:1fr!important;gap:2rem!important}
+  .form-name-email{grid-template-columns:1fr!important}
+  .it-support-grid{grid-template-columns:1fr!important;gap:2rem!important}
+  .it-mini-grid{grid-template-columns:1fr 1fr!important}
+  .projects-grid{grid-template-columns:1fr!important}
+  .services-grid{grid-template-columns:1fr!important}
+  .section-header-flex{flex-direction:column!important;align-items:flex-start!important;gap:0.75rem!important}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<!-- Supabase SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+  // ╔══════════════════════════════════════════════════════╗
+  // ║  PASTE YOUR SUPABASE KEYS HERE (see HOW_TO_SETUP)   ║
+  // ╚══════════════════════════════════════════════════════╝
+  const SUPA_URL = "PASTE_YOUR_SUPABASE_URL_HERE";
+  const SUPA_KEY = "PASTE_YOUR_SUPABASE_ANON_KEY_HERE";
+  // ══════════════════════════════════════════════════════
+  window._sb = supabase.createClient(SUPA_URL, SUPA_KEY);
+</script>
+<script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+const PROJECTS = [
+  {id:1,title:"ShopNest E-Commerce",tag:"Full Stack",color:"#00f5d4",icon:"🛒",desc:"A full-featured e-commerce platform with cart, payments via Paystack, product management, and an admin dashboard.",tech:["React","Node.js","MongoDB","Tailwind CSS","JWT Auth"],features:["Role-based auth","Real-time inventory","Paystack integration","Admin analytics dashboard","Mobile responsive"],year:"2024"},
+  {id:2,title:"NetPulse Dashboard",tag:"Frontend",color:"#f5c518",icon:"📡",desc:"A real-time network monitoring dashboard for IT infrastructure. Displays uptime, latency, packet loss, and device health.",tech:["React","Chart.js","WebSocket","CSS Grid","REST API"],features:["Live metrics updates","Alert thresholds","Device inventory","Export reports","Dark/Light mode"],year:"2024"},
+  {id:3,title:"HelpDesk Pro",tag:"Full Stack",color:"#ff6b9d",icon:"🎫",desc:"An IT support ticketing system with SLA tracking, agent assignment, knowledge base, and client portal.",tech:["React","Express","PostgreSQL","Nodemailer","Socket.io"],features:["Ticket lifecycle mgmt","SLA countdown timers","Knowledge base wiki","Email notifications","Real-time chat"],year:"2023"},
+  {id:4,title:"TalkFlow Chat App",tag:"Backend",color:"#7c5cfc",icon:"💬",desc:"A real-time messaging application supporting group channels, DMs, file sharing, and end-to-end encryption.",tech:["Node.js","Socket.io","React","Redis","MongoDB"],features:["E2E encryption","File/image sharing","Typing indicators","Push notifications","Message reactions"],year:"2023"},
+  {id:5,title:"ResumeForge",tag:"Frontend",color:"#00d4ff",icon:"📄",desc:"A drag-and-drop resume builder with multiple premium templates, PDF export, and ATS optimization scoring.",tech:["React","html2pdf.js","Framer Motion","LocalStorage","Tailwind"],features:["10+ templates","ATS score checker","Live preview","PDF export","Auto-save"],year:"2024"},
+  {id:6,title:"GrubRun POS System",tag:"Full Stack",color:"#ff9a3c",icon:"🍽️",desc:"A restaurant point-of-sale and ordering system with table management, kitchen display, and daily sales reports.",tech:["React","Node.js","MySQL","Electron","WebSocket"],features:["Table map UI","Kitchen display","Inventory alerts","Daily reports PDF","Offline mode"],year:"2023"}
+];
+
+const SKILLS = {
+  Frontend:[
+    {name:"React & Next.js",level:95},{name:"HTML5 & CSS3",level:98},
+    {name:"JavaScript / TypeScript",level:92},{name:"Tailwind CSS",level:93},
+    {name:"Mobile App Development",level:80},{name:"UI/UX & Figma",level:85}
+  ],
+  Backend:[
+    {name:"Node.js & Express",level:88},{name:"REST & GraphQL APIs",level:86},
+    {name:"MongoDB & PostgreSQL",level:82},{name:"Authentication & JWT",level:88},
+    {name:"Docker & Deployment",level:75},{name:"Redis & Caching",level:72}
+  ],
+  "IT Support":[
+    {name:"Hardware Troubleshooting",level:94},{name:"Network Setup & Config",level:91},
+    {name:"OS Installation & Repair",level:96},{name:"Cybersecurity Basics",level:85},
+    {name:"Server Administration",level:80},{name:"Remote Support & VPN",level:88}
+  ]
+};
+
+const SERVICES = [
+  {icon:"⚡",title:"Frontend Development",desc:"Pixel-perfect, blazing-fast UIs with React, Tailwind, and modern CSS. Mobile-first, always.",color:"#00f5d4"},
+  {icon:"🔗",title:"Backend & APIs",desc:"Scalable REST APIs, auth systems, and databases. Built with Node.js & Express for production.",color:"#f5c518"},
+  {icon:"🖥️",title:"Full IT Support",desc:"Hardware repair, network setup, OS troubleshooting, and system maintenance for businesses.",color:"#ff6b9d"},
+  {icon:"🔒",title:"Cybersecurity",desc:"Basic security audits, VPN setup, firewall configs, and endpoint protection guidance.",color:"#7c5cfc"},
+  {icon:"📱",title:"Responsive Design",desc:"Every build works flawlessly from mobile to 4K. No exceptions, no breakpoints missed.",color:"#00d4ff"},
+  {icon:"🚀",title:"Deployment & DevOps",desc:"CI/CD pipelines, Docker containers, cloud hosting on Vercel, Netlify, or custom VPS.",color:"#ff9a3c"}
+];
+
+const STATS = [
+  {n:50,label:"Projects Completed",suffix:"+"},
+  {n:2,label:"Years Experience",suffix:"+"},
+  {n:30,label:"Happy Clients",suffix:"+"},
+  {n:99,label:"Uptime Guarantee",suffix:"%"}
+];
+
+function useIntersect(threshold=0.15){
+  const ref=useRef(null);
+  const [visible,setVisible]=useState(false);
+  useEffect(()=>{
+    const obs=new IntersectionObserver(([e])=>{if(e.isIntersecting){setVisible(true);obs.disconnect();}},{threshold});
+    if(ref.current) obs.observe(ref.current);
+    return()=>obs.disconnect();
+  },[threshold]);
+  return [ref,visible];
+}
+
+function Particles(){
+  const canvasRef=useRef(null);
+  useEffect(()=>{
+    const canvas=canvasRef.current;
+    if(!canvas) return;
+    const ctx=canvas.getContext('2d');
+    let W=canvas.width=canvas.offsetWidth;
+    let H=canvas.height=canvas.offsetHeight;
+    const pts=Array.from({length:80},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-0.5)*0.4,vy:(Math.random()-0.5)*0.4,r:Math.random()*2+0.5,a:Math.random()}));
+    let raf;
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      pts.forEach(p=>{
+        p.x+=p.vx; p.y+=p.vy;
+        if(p.x<0)p.x=W; if(p.x>W)p.x=0;
+        if(p.y<0)p.y=H; if(p.y>H)p.y=0;
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle=`rgba(0,245,212,${p.a*0.6})`; ctx.fill();
+      });
+      pts.forEach((a,i)=>{
+        for(let j=i+1;j<pts.length;j++){
+          const b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+          if(d<120){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=`rgba(0,245,212,${(1-d/120)*0.15})`;ctx.lineWidth=0.5;ctx.stroke();}
+        }
+      });
+      raf=requestAnimationFrame(draw);
+    }
+    draw();
+    const resize=()=>{W=canvas.width=canvas.offsetWidth;H=canvas.height=canvas.offsetHeight;};
+    window.addEventListener('resize',resize);
+    return()=>{cancelAnimationFrame(raf);window.removeEventListener('resize',resize);};
+  },[]);
+  return <canvas ref={canvasRef} style={{position:'absolute',inset:0,width:'100%',height:'100%',pointerEvents:'none'}}/>;
+}
+
+function TypeWriter({words}){
+  const [idx,setIdx]=useState(0);
+  const [text,setText]=useState('');
+  const [deleting,setDeleting]=useState(false);
+  useEffect(()=>{
+    const word=words[idx];
+    const speed=deleting?50:90;
+    const t=setTimeout(()=>{
+      if(!deleting){
+        setText(word.slice(0,text.length+1));
+        if(text.length+1===word.length) setTimeout(()=>setDeleting(true),1400);
+      } else {
+        setText(word.slice(0,text.length-1));
+        if(text.length===0){setDeleting(false);setIdx((idx+1)%words.length);}
+      }
+    },speed);
+    return()=>clearTimeout(t);
+  },[text,deleting,idx,words]);
+  return <span style={{color:'var(--teal)',fontFamily:"'Space Mono',monospace"}}>{text}<span style={{animation:'blink 1s step-end infinite',color:'var(--teal)'}}>|</span></span>;
+}
+
+function StatCounter({n,label,suffix,visible}){
+  const [count,setCount]=useState(0);
+  useEffect(()=>{
+    if(!visible) return;
+    let s=0; const step=Math.ceil(n/60);
+    const t=setInterval(()=>{s+=step; if(s>=n){setCount(n);clearInterval(t);}else setCount(s);},24);
+    return()=>clearInterval(t);
+  },[visible,n]);
+  return(
+    <div style={{textAlign:'center',padding:'1.5rem 1rem'}}>
+      <div className="syne" style={{fontSize:'3rem',fontWeight:800,color:'var(--teal)',lineHeight:1}}>{count}{suffix}</div>
+      <div style={{fontSize:'0.85rem',color:'var(--muted)',marginTop:'0.5rem',letterSpacing:'0.05em',textTransform:'uppercase'}}>{label}</div>
+    </div>
+  );
+}
+
+function SkillBar({name,level,color,visible}){
+  const delay=(Math.random()*0.3).toFixed(2);
+  return(
+    <div style={{marginBottom:'1.2rem'}}>
+      <div style={{display:'flex',justifyContent:'space-between',marginBottom:'0.4rem'}}>
+        <span style={{fontSize:'0.9rem',color:'var(--text)'}}>{name}</span>
+        <span className="mono" style={{fontSize:'0.8rem',color:color||'var(--teal)'}}>{level}%</span>
+      </div>
+      <div style={{height:'6px',background:'var(--border)',borderRadius:'3px',overflow:'hidden'}}>
+        <div style={{height:'100%',width:visible?`${level}%`:'0%',background:`linear-gradient(90deg,${color||'#00f5d4'},${color||'#00f5d4'}88)`,borderRadius:'3px',transition:`width 1.2s cubic-bezier(0.4,0,0.2,1) ${delay}s`,boxShadow:`0 0 8px ${color||'#00f5d4'}66`}}/>
+      </div>
+    </div>
+  );
+}
+
+function ProjectModal({project,onClose}){
+  useEffect(()=>{
+    const h=(e)=>{if(e.key==='Escape') onClose();};
+    document.addEventListener('keydown',h);
+    return()=>document.removeEventListener('keydown',h);
+  },[onClose]);
+  if(!project) return null;
+  return(
+    <div onClick={onClose} style={{position:'fixed',inset:0,background:'rgba(4,4,12,0.92)',zIndex:1000,display:'flex',alignItems:'center',justifyContent:'center',padding:'1rem',backdropFilter:'blur(8px)',animation:'fadeIn 0.2s ease'}}>
+      <div onClick={e=>e.stopPropagation()} style={{background:'var(--card)',border:`1px solid ${project.color}44`,borderRadius:'20px',maxWidth:'600px',width:'100%',maxHeight:'90vh',overflowY:'auto',animation:'fadeUp 0.3s ease',padding:'2rem',position:'relative'}}>
+        <button onClick={onClose} style={{position:'absolute',top:'1rem',right:'1rem',background:'var(--border)',border:'none',color:'var(--text)',width:'36px',height:'36px',borderRadius:'50%',cursor:'pointer',fontSize:'1.1rem',display:'flex',alignItems:'center',justifyContent:'center'}}>✕</button>
+        <div style={{fontSize:'3rem',marginBottom:'0.75rem'}}>{project.icon}</div>
+        <div style={{display:'inline-block',background:`${project.color}22`,color:project.color,fontSize:'0.75rem',padding:'4px 12px',borderRadius:'20px',fontFamily:'Space Mono',letterSpacing:'0.05em',marginBottom:'0.75rem'}}>{project.tag} · {project.year}</div>
+        <h2 className="syne" style={{fontSize:'1.8rem',fontWeight:800,marginBottom:'0.75rem',color:'var(--text)'}}>{project.title}</h2>
+        <p style={{color:'var(--muted)',lineHeight:1.7,marginBottom:'1.5rem',fontSize:'0.95rem'}}>{project.desc}</p>
+        <div style={{marginBottom:'1.5rem'}}>
+          <h4 className="syne" style={{fontSize:'0.8rem',letterSpacing:'0.1em',color:'var(--muted)',textTransform:'uppercase',marginBottom:'0.75rem'}}>Tech Stack</h4>
+          <div style={{display:'flex',flexWrap:'wrap',gap:'8px'}}>
+            {project.tech.map(t=><span key={t} style={{background:'var(--bg3)',border:'1px solid var(--border)',color:'var(--text)',fontSize:'0.8rem',padding:'4px 12px',borderRadius:'20px',fontFamily:'Space Mono'}}>{t}</span>)}
+          </div>
+        </div>
+        <div>
+          <h4 className="syne" style={{fontSize:'0.8rem',letterSpacing:'0.1em',color:'var(--muted)',textTransform:'uppercase',marginBottom:'0.75rem'}}>Key Features</h4>
+          <ul style={{listStyle:'none',display:'grid',gridTemplateColumns:'1fr 1fr',gap:'8px'}}>
+            {project.features.map(f=><li key={f} style={{display:'flex',alignItems:'center',gap:'8px',fontSize:'0.88rem',color:'var(--text)'}}><span style={{color:project.color,fontSize:'0.9rem'}}>&#9658;</span>{f}</li>)}
+          </ul>
+        </div>
+        <div style={{marginTop:'1.5rem',display:'flex',gap:'12px'}}>
+          <button style={{flex:1,padding:'0.75rem',background:project.color,color:'#04040c',border:'none',borderRadius:'10px',fontFamily:'Space Mono',fontSize:'0.85rem',cursor:'pointer',fontWeight:700}}>View Live &#8599;</button>
+          <button style={{flex:1,padding:'0.75rem',background:'transparent',color:project.color,border:`1px solid ${project.color}`,borderRadius:'10px',fontFamily:'Space Mono',fontSize:'0.85rem',cursor:'pointer'}}>GitHub &#8594;</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Nav({active}){
+  const [scrolled,setScrolled]=useState(false);
+  const [menuOpen,setMenuOpen]=useState(false);
+  useEffect(()=>{
+    const h=()=>setScrolled(window.scrollY>50);
+    window.addEventListener('scroll',h);
+    return()=>window.removeEventListener('scroll',h);
+  },[]);
+  useEffect(()=>{
+    document.body.style.overflow=menuOpen?'hidden':'';
+    return()=>{document.body.style.overflow='';}
+  },[menuOpen]);
+  const links=[['Home','home'],['About','about'],['Skills','skills'],['Projects','projects'],['Services','services'],['Contact','contact']];
+  return(
+    <>
+      <nav style={{position:'fixed',top:0,left:0,right:0,zIndex:900,padding:'0 2rem',height:'68px',display:'flex',alignItems:'center',justifyContent:'space-between',background:scrolled||menuOpen?'rgba(4,4,12,0.95)':'transparent',backdropFilter:scrolled||menuOpen?'blur(16px)':'none',borderBottom:scrolled?'1px solid var(--border)':'none',transition:'all 0.3s ease'}}>
+        <a href="#home" style={{textDecoration:'none'}}>
+          <div className="syne" style={{fontSize:'1.3rem',fontWeight:800,color:'var(--text)'}}>
+            <span style={{color:'var(--teal)'}}>AA</span><span style={{color:'var(--muted)',margin:'0 4px'}}>/</span><span>Albert</span>
+          </div>
+        </a>
+        <div className="desktop-nav-links" style={{display:'flex',gap:'1.5rem',alignItems:'center',flexWrap:'wrap'}}>
+          {links.map(([l,h])=>(
+            <a key={l} href={`#${h}`} style={{color:active===h?'var(--teal)':'var(--muted)',textDecoration:'none',fontSize:'0.88rem',fontFamily:'Space Mono',letterSpacing:'0.05em',transition:'color 0.2s',position:'relative'}}>
+              {l}
+              {active===h&&<span style={{position:'absolute',bottom:'-4px',left:0,right:0,height:'2px',background:'var(--teal)',borderRadius:'1px'}}/>}
+            </a>
+          ))}
+          <a className="hire-me-btn" href="#contact" style={{background:'var(--teal)',color:'var(--bg)',padding:'8px 20px',borderRadius:'8px',textDecoration:'none',fontSize:'0.85rem',fontFamily:'Space Mono',fontWeight:700}}>Hire Me</a>
+        </div>
+        <button className={`mobile-menu-btn${menuOpen?' open':''}`} onClick={()=>setMenuOpen(o=>!o)} aria-label="Toggle menu">
+          <span/><span/><span/>
+        </button>
+      </nav>
+      <div className={`mobile-nav-overlay${menuOpen?' open':''}`}>
+        {links.map(([l,h])=>(
+          <a key={l} href={`#${h}`} onClick={()=>setMenuOpen(false)} style={{color:active===h?'var(--teal)':'var(--muted)',textDecoration:'none',fontSize:'1.5rem',fontFamily:'Space Mono',letterSpacing:'0.1em',transition:'color 0.2s'}}>
+            {l}
+          </a>
+        ))}
+        <a href="#contact" onClick={()=>setMenuOpen(false)} style={{background:'var(--teal)',color:'var(--bg)',padding:'12px 32px',borderRadius:'10px',textDecoration:'none',fontSize:'1rem',fontFamily:'Space Mono',fontWeight:700,marginTop:'1rem'}}>Hire Me</a>
+      </div>
+    </>
+  );
+}
+
+function ScrollProgress(){
+  const [p,setP]=useState(0);
+  useEffect(()=>{
+    const h=()=>{
+      const d=document.documentElement;
+      setP((window.scrollY/(d.scrollHeight-d.clientHeight))*100);
+    };
+    window.addEventListener('scroll',h);
+    return()=>window.removeEventListener('scroll',h);
+  },[]);
+  return <div style={{position:'fixed',top:0,left:0,height:'3px',width:`${p}%`,background:'linear-gradient(90deg,var(--teal),var(--gold))',zIndex:1000,transition:'width 0.1s',boxShadow:'0 0 8px var(--teal)'}}/>;
+}
+
+function Portfolio(){
+  const [activeSection,setActiveSection]=useState('home');
+  const [activeSkillTab,setActiveSkillTab]=useState('Frontend');
+  const [selectedProject,setSelectedProject]=useState(null);
+  const [contactForm,setContactForm]=useState({name:'',email:'',phone:'',subject:'',message:''});
+  const [submitted,setSubmitted]=useState(false);
+  const [submitting,setSubmitting]=useState(false);
+  const [submitError,setSubmitError]=useState('');
+  const [showToast,setShowToast]=useState(false);
+  const [statsRef,statsVisible]=useIntersect(0.3);
+  const [skillsRef,skillsVisible]=useIntersect(0.2);
+
+  useEffect(()=>{
+    const obs=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('visible');
+          if(e.target.id) setActiveSection(e.target.id);
+        }
+      });
+    },{threshold:0.1,rootMargin:'-50px 0px'});
+    document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>obs.observe(el));
+    document.querySelectorAll('section[id]').forEach(el=>obs.observe(el));
+    return()=>obs.disconnect();
+  },[]);
+
+  const handleContact=(e,via)=>{
+    e.preventDefault();
+    const {name,email,phone,subject,message}=contactForm;
+    const body=`Hi Albert,\n\nName: ${name}\nEmail: ${email}${phone?`\nPhone/WhatsApp: ${phone}`:''}\ \n\nSubject: ${subject}\n\n${message}`;
+    if(via==='whatsapp'){
+      const waText=encodeURIComponent(`Hi Albert! 👋\n\nName: ${name}\nEmail: ${email}${phone?`\nPhone: ${phone}`:''}\nSubject: ${subject}\n\n${message}`);
+      window.open(`https://wa.me/233552686638?text=${waText}`,'_blank');
+    } else {
+      const mailLink=`mailto:albertakuama885@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.open(mailLink,'_blank');
+    }
+    setSubmitted(true);
+    setShowToast(true);
+    setTimeout(()=>setShowToast(false),3500);
+    setContactForm({name:'',email:'',phone:'',subject:'',message:''});
+    setTimeout(()=>setSubmitted(false),5000);
+  };
+
+  const tabs=Object.keys(SKILLS);
+  const tabColors={'Frontend':'var(--teal)','Backend':'var(--gold)',"IT Support":'var(--pink)'};
+
+  return(
+    <>
+      <ScrollProgress/>
+      <Nav active={activeSection}/>
+      {selectedProject&&<ProjectModal project={selectedProject} onClose={()=>setSelectedProject(null)}/>}
+
+      {showToast&&(
+        <div style={{position:'fixed',bottom:'2rem',right:'2rem',background:'var(--teal)',color:'var(--bg)',padding:'1rem 1.5rem',borderRadius:'12px',zIndex:999,fontFamily:'Space Mono',fontSize:'0.85rem',animation:'fadeUp 0.3s ease',display:'flex',alignItems:'center',gap:'8px',boxShadow:'0 8px 32px rgba(0,245,212,0.3)'}}>
+          ✅ Message sent! I'll respond within 24hrs.
+        </div>
+      )}
+
+      {/* HERO */}
+      <section id="home" style={{minHeight:'100vh',display:'flex',alignItems:'center',position:'relative',overflow:'hidden',padding:'0 2rem'}} className="hero-pad">
+        <Particles/>
+        <div style={{position:'absolute',inset:0,backgroundImage:'linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px)',backgroundSize:'60px 60px',opacity:0.3}}/>
+        <div style={{position:'absolute',top:'20%',right:'15%',width:'400px',height:'400px',background:'radial-gradient(circle,rgba(0,245,212,0.08) 0%,transparent 70%)',animation:'pulse 4s ease-in-out infinite'}}/>
+        <div style={{position:'absolute',bottom:'20%',left:'10%',width:'300px',height:'300px',background:'radial-gradient(circle,rgba(245,197,24,0.06) 0%,transparent 70%)',animation:'pulse 5s ease-in-out infinite 1s'}}/>
+        <div style={{maxWidth:'1100px',margin:'0 auto',width:'100%',paddingTop:'5rem',position:'relative',zIndex:1}}>
+          <div style={{animation:'fadeUp 0.7s ease forwards'}}>
+            <div className="mono" style={{fontSize:'0.85rem',color:'var(--teal)',letterSpacing:'0.15em',marginBottom:'1.5rem',display:'flex',alignItems:'center',gap:'8px'}}>
+              <span style={{display:'inline-block',width:'32px',height:'1px',background:'var(--teal)'}}/>
+              AVAILABLE FOR HIRE &middot; ACCRA SOWUTUOM, GHANA
+            </div>
+            <h1 className="syne" style={{fontSize:'clamp(3rem,8vw,7rem)',fontWeight:800,lineHeight:1.0,marginBottom:'1rem',position:'relative'}}>
+              <span style={{color:'var(--text)',display:'block'}}>Albert</span>
+              <span style={{color:'var(--text)',display:'block'}}>Akuamoah</span>
+              <span aria-hidden="true" className="syne" style={{position:'absolute',top:0,left:0,fontSize:'clamp(3rem,8vw,7rem)',fontWeight:800,lineHeight:1.0,color:'var(--teal)',opacity:0.04,animation:'glitch1 5s infinite linear',pointerEvents:'none'}}>Albert<br/>Akuamoah</span>
+              <span aria-hidden="true" className="syne" style={{position:'absolute',top:0,left:0,fontSize:'clamp(3rem,8vw,7rem)',fontWeight:800,lineHeight:1.0,color:'var(--pink)',opacity:0.04,animation:'glitch2 5s infinite linear',pointerEvents:'none'}}>Albert<br/>Akuamoah</span>
+            </h1>
+            <div className="syne" style={{fontSize:'clamp(1.2rem,3vw,1.8rem)',marginBottom:'1.5rem',display:'flex',alignItems:'center',gap:'12px',flexWrap:'wrap'}}>
+              <TypeWriter words={["Frontend Developer","Backend Engineer","Full-Stack Builder","IT Support Specialist","UI/UX Enthusiast"]}/>
+            </div>
+            <p style={{fontSize:'1.05rem',color:'var(--muted)',maxWidth:'520px',lineHeight:1.8,marginBottom:'2.5rem'}}>
+              I build polished, high-performance web applications and provide enterprise-grade IT support.
+              From pixel-perfect UIs to scalable APIs &mdash; I deliver end-to-end digital solutions.
+            </p>
+            <div style={{display:'flex',gap:'1rem',flexWrap:'wrap',alignItems:'center'}}>
+              <a href="#projects" style={{background:'var(--teal)',color:'var(--bg)',padding:'14px 32px',borderRadius:'10px',textDecoration:'none',fontFamily:'Space Mono',fontSize:'0.9rem',fontWeight:700,display:'flex',alignItems:'center',gap:'8px',boxShadow:'0 4px 24px rgba(0,245,212,0.3)'}}>
+                View My Work &#8594;
+              </a>
+              <a href="#contact" style={{background:'transparent',color:'var(--text)',padding:'14px 32px',borderRadius:'10px',textDecoration:'none',fontFamily:'Space Mono',fontSize:'0.9rem',border:'1px solid var(--border)'}}>
+                Get In Touch
+              </a>
+            </div>
+            <div style={{display:'flex',gap:'12px',marginTop:'3rem',flexWrap:'wrap'}}>
+              {['React','Node.js','TypeScript','IT Support','MongoDB'].map(s=>(
+                <span key={s} style={{background:'var(--card)',border:'1px solid var(--border)',color:'var(--muted)',fontSize:'0.78rem',padding:'6px 14px',borderRadius:'20px',fontFamily:'Space Mono',letterSpacing:'0.03em'}}>{s}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div style={{position:'absolute',bottom:'2rem',left:'50%',transform:'translateX(-50%)',display:'flex',flexDirection:'column',alignItems:'center',gap:'6px',animation:'floatY 2s ease-in-out infinite'}}>
+          <span className="mono" style={{fontSize:'0.7rem',color:'var(--muted)',letterSpacing:'0.1em'}}>SCROLL</span>
+          <div style={{width:'1px',height:'40px',background:'linear-gradient(var(--teal),transparent)'}}/>
+        </div>
+      </section>
+
+      {/* ABOUT */}
+      <section id="about" style={{padding:'6rem 2rem',background:'var(--bg2)',position:'relative',overflow:'hidden'}} className="section-pad">
+        <div style={{position:'absolute',top:'-100px',right:'-100px',width:'400px',height:'400px',borderRadius:'50%',border:'1px solid rgba(0,245,212,0.06)',animation:'spin 30s linear infinite'}}/>
+        <div style={{position:'absolute',top:'-60px',right:'-60px',width:'280px',height:'280px',borderRadius:'50%',border:'1px solid rgba(245,197,24,0.05)',animation:'spin 20s linear infinite reverse'}}/>
+        <div style={{maxWidth:'1100px',margin:'0 auto'}}>
+          <div className="reveal" style={{marginBottom:'4rem'}}>
+            <div className="mono" style={{fontSize:'0.78rem',color:'var(--teal)',letterSpacing:'0.15em',marginBottom:'0.75rem'}}>// ABOUT_ME</div>
+            <h2 className="syne" style={{fontSize:'clamp(2rem,4vw,3.5rem)',fontWeight:800}}>Who I Am</h2>
+          </div>
+          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'5rem',alignItems:'center'}} className="grid-2col gap-5rem">
+            <div className="reveal-left">
+              <div style={{position:'relative',marginBottom:'2rem'}}>
+                <div style={{width:'100%',aspectRatio:'1',borderRadius:'20px',background:'linear-gradient(135deg,var(--card) 0%,var(--card2) 100%)',border:'1px solid var(--border)',display:'flex',alignItems:'center',justifyContent:'center',overflow:'hidden',position:'relative',maxWidth:'340px'}} className="about-img">
+                  <div style={{position:'absolute',inset:0,display:'flex',alignItems:'center',justifyContent:'center',flexDirection:'column',gap:'1rem'}}>
+                    <div style={{width:'120px',height:'120px',borderRadius:'50%',background:'linear-gradient(135deg,var(--teal),var(--gold))',display:'flex',alignItems:'center',justifyContent:'center'}}>
+                      <span className="syne" style={{fontSize:'2.5rem',fontWeight:800,color:'var(--bg)'}}>AA</span>
+                    </div>
+                    <div style={{textAlign:'center'}}>
+                      <div className="syne" style={{fontWeight:700,color:'var(--text)',fontSize:'1.1rem'}}>Albert Akuamoah</div>
+                      <div className="mono" style={{fontSize:'0.75rem',color:'var(--teal)'}}>full-stack &middot; it-support</div>
+                    </div>
+                    {[0,60,120,180,240,300].map(deg=>(
+                      <div key={deg} style={{position:'absolute',width:'8px',height:'8px',borderRadius:'50%',background:'var(--teal)',opacity:0.4,animation:`orbit ${3+deg/100}s linear infinite`,animationDelay:`${deg/60*0.5}s`,top:'50%',left:'50%',marginTop:'-4px',marginLeft:'-4px',transformOrigin:'4px 4px'}}/>
+                    ))}
+                  </div>
+                  <div style={{position:'absolute',bottom:0,right:0,width:'80px',height:'80px',background:'linear-gradient(135deg,transparent 50%,rgba(0,245,212,0.1) 50%)',borderBottomRightRadius:'20px'}}/>
+                </div>
+                <div style={{position:'absolute',bottom:'-12px',right:'-12px',background:'var(--gold)',color:'var(--bg)',padding:'8px 16px',borderRadius:'8px',fontFamily:'Space Mono',fontSize:'0.78rem',fontWeight:700}}>2+ Years</div>
+              </div>
+            </div>
+            <div className="reveal-right">
+              <p style={{color:'var(--muted)',lineHeight:1.9,marginBottom:'1.5rem',fontSize:'1rem'}}>
+                Hey! I'm Albert &mdash; a passionate developer based in <strong style={{color:'var(--text)'}}>Accra Sowutuom, Ghana</strong>. With 2 years of focused experience in web development, I've built a strong foundation in crafting exceptional digital experiences. I obsess over clean code, pixel-perfect design, and solutions that actually work.
+              </p>
+              <p style={{color:'var(--muted)',lineHeight:1.9,marginBottom:'1.5rem',fontSize:'1rem'}}>
+                My frontend work is where I shine the brightest &mdash; crafting interactive, accessible, and blazing-fast UIs. Though I'm early in my journey, I bring the precision and professionalism of a seasoned developer to every project. Every line of code is written with purpose.
+              </p>
+              <p style={{color:'var(--muted)',lineHeight:1.9,marginBottom:'2rem',fontSize:'1rem'}}>
+                Beyond web development, I offer <strong style={{color:'var(--text)'}}>full IT support</strong> &mdash; from hardware repairs and network configuration to OS setups and enterprise troubleshooting. I'm your one-stop tech person.
+              </p>
+              <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'12px'}}>
+                {[['📍 Location','Accra Sowutuom, Ghana'],['📧 Email','albertakuama885@gmail.com'],['💼 Status','Open to Work'],['🕐 Response','< 24 hours']].map(([l,v])=>(
+                  <div key={l} style={{background:'var(--card)',border:'1px solid var(--border)',padding:'12px 16px',borderRadius:'10px'}}>
+                    <div style={{fontSize:'0.75rem',color:'var(--muted)',marginBottom:'4px',fontFamily:'Space Mono'}}>{l}</div>
+                    <div style={{fontSize:'0.88rem',color:'var(--text)',fontWeight:500}}>{v}</div>
+                  </div>
+                ))}
+              </div>
+              <div style={{marginTop:'2rem',display:'flex',gap:'12px'}}>
+                <a href="#contact" style={{background:'var(--teal)',color:'var(--bg)',padding:'12px 24px',borderRadius:'8px',textDecoration:'none',fontFamily:'Space Mono',fontSize:'0.85rem',fontWeight:700}}>Let's Talk &#8594;</a>
+                <a href="#" style={{background:'var(--card)',color:'var(--text)',padding:'12px 24px',borderRadius:'8px',textDecoration:'none',fontFamily:'Space Mono',fontSize:'0.85rem',border:'1px solid var(--border)'}}>Download CV &#8595;</a>
+              </div>
+            </div>
+          </div>
+          <div ref={statsRef} style={{marginTop:'5rem',display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:'1px',background:'var(--border)',borderRadius:'16px',overflow:'hidden',border:'1px solid var(--border)'}} className="stats-grid">
+            {STATS.map(s=>(
+              <div key={s.label} style={{background:'var(--card)'}}>
+                <StatCounter {...s} visible={statsVisible}/>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SKILLS */}
+      <section id="skills" style={{padding:'6rem 2rem',position:'relative',overflow:'hidden'}}>
+        <div style={{maxWidth:'1100px',margin:'0 auto'}}>
+          <div className="reveal" style={{marginBottom:'3rem'}}>
+            <div className="mono" style={{fontSize:'0.78rem',color:'var(--teal)',letterSpacing:'0.15em',marginBottom:'0.75rem'}}>// TECH_STACK</div>
+            <h2 className="syne" style={{fontSize:'clamp(2rem,4vw,3.5rem)',fontWeight:800}}>Skills &amp; Expertise</h2>
+          </div>
+          <div className="reveal skills-tabs" style={{display:'flex',gap:'8px',marginBottom:'3rem',background:'var(--card)',padding:'6px',borderRadius:'12px',width:'fit-content',border:'1px solid var(--border)'}}>
+            {tabs.map(t=>(
+              <button key={t} onClick={()=>setActiveSkillTab(t)} style={{padding:'10px 24px',borderRadius:'8px',border:'none',background:activeSkillTab===t?tabColors[t]:'transparent',color:activeSkillTab===t?'var(--bg)':'var(--muted)',fontFamily:'Space Mono',fontSize:'0.82rem',cursor:'pointer',fontWeight:activeSkillTab===t?700:400,transition:'all 0.2s'}}>
+                {t}
+              </button>
+            ))}
+          </div>
+          <div ref={skillsRef} style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'3rem'}}>
+            <div>{SKILLS[activeSkillTab].slice(0,3).map(s=><SkillBar key={s.name} {...s} color={tabColors[activeSkillTab]} visible={skillsVisible}/>)}</div>
+            <div>{SKILLS[activeSkillTab].slice(3).map(s=><SkillBar key={s.name} {...s} color={tabColors[activeSkillTab]} visible={skillsVisible}/>)}</div>
+          </div>
+          <div className="reveal" style={{marginTop:'4rem',textAlign:'center'}}>
+            <div className="mono" style={{fontSize:'0.75rem',color:'var(--muted)',letterSpacing:'0.1em',marginBottom:'1.5rem'}}>ALSO COMFORTABLE WITH</div>
+            <div style={{display:'flex',flexWrap:'wrap',gap:'10px',justifyContent:'center'}}>
+              {['Git & GitHub','Linux/Ubuntu','Figma','Webpack','AWS Basics','Postman','VS Code','Vercel','Nginx'].map(t=>(
+                <span key={t} style={{background:'var(--card)',border:'1px solid var(--border)',color:'var(--muted)',fontSize:'0.8rem',padding:'6px 16px',borderRadius:'20px'}}>{t}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* PROJECTS */}
+      <section id="projects" style={{padding:'6rem 2rem',background:'var(--bg2)',position:'relative'}}>
+        <div style={{maxWidth:'1200px',margin:'0 auto'}}>
+          <div className="reveal section-header-flex" style={{marginBottom:'4rem',display:'flex',justifyContent:'space-between',alignItems:'flex-end',flexWrap:'wrap',gap:'1rem'}}>
+            <div>
+              <div className="mono" style={{fontSize:'0.78rem',color:'var(--teal)',letterSpacing:'0.15em',marginBottom:'0.75rem'}}>// PROJECTS</div>
+              <h2 className="syne" style={{fontSize:'clamp(2rem,4vw,3.5rem)',fontWeight:800}}>Selected Works</h2>
+            </div>
+            <p style={{color:'var(--muted)',maxWidth:'320px',fontSize:'0.9rem',lineHeight:1.7}}>Click any project card to see full details, tech stack, and features.</p>
+          </div>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'1.5rem'}} className="projects-grid">
+            {PROJECTS.map((p,i)=>(
+              <div key={p.id} className="reveal" onClick={()=>setSelectedProject(p)}
+                style={{background:'var(--card)',border:'1px solid var(--border)',borderRadius:'16px',padding:'1.75rem',cursor:'pointer',position:'relative',overflow:'hidden',transition:'transform 0.3s ease,border-color 0.3s ease,box-shadow 0.3s ease'}}
+                onMouseEnter={e=>{e.currentTarget.style.transform='translateY(-6px)';e.currentTarget.style.borderColor=p.color+'66';e.currentTarget.style.boxShadow=`0 20px 60px ${p.color}18`;}}
+                onMouseLeave={e=>{e.currentTarget.style.transform='translateY(0)';e.currentTarget.style.borderColor='var(--border)';e.currentTarget.style.boxShadow='none';}}>
+                <div style={{position:'absolute',top:0,left:0,right:0,height:'2px',background:`linear-gradient(90deg,transparent,${p.color},transparent)`,opacity:0.6}}/>
+                <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:'1.25rem'}}>
+                  <span style={{fontSize:'2.2rem'}}>{p.icon}</span>
+                  <span style={{background:`${p.color}18`,color:p.color,fontSize:'0.72rem',padding:'4px 10px',borderRadius:'20px',fontFamily:'Space Mono'}}>{p.tag}</span>
+                </div>
+                <h3 className="syne" style={{fontSize:'1.15rem',fontWeight:700,marginBottom:'0.65rem',color:'var(--text)'}}>{p.title}</h3>
+                <p style={{fontSize:'0.85rem',color:'var(--muted)',lineHeight:1.7,marginBottom:'1.25rem'}}>{p.desc.slice(0,90)}...</p>
+                <div style={{display:'flex',flexWrap:'wrap',gap:'6px',marginBottom:'1.25rem'}}>
+                  {p.tech.slice(0,3).map(t=><span key={t} style={{background:'var(--bg3)',border:'1px solid var(--border)',color:'var(--muted)',fontSize:'0.72rem',padding:'3px 10px',borderRadius:'12px',fontFamily:'Space Mono'}}>{t}</span>)}
+                </div>
+                <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+                  <span className="mono" style={{fontSize:'0.72rem',color:'var(--muted)'}}>{p.year}</span>
+                  <span style={{color:p.color,fontSize:'0.82rem',fontFamily:'Space Mono'}}>View Details &#8594;</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section id="services" style={{padding:'6rem 2rem',position:'relative',overflow:'hidden'}}>
+        <div style={{position:'absolute',top:'50%',left:'50%',transform:'translate(-50%,-50%)',width:'600px',height:'600px',borderRadius:'50%',background:'radial-gradient(circle,rgba(0,245,212,0.03) 0%,transparent 70%)'}}/>
+        <div style={{maxWidth:'1100px',margin:'0 auto'}}>
+          <div className="reveal" style={{textAlign:'center',marginBottom:'4rem'}}>
+            <div className="mono" style={{fontSize:'0.78rem',color:'var(--teal)',letterSpacing:'0.15em',marginBottom:'0.75rem'}}>// WHAT_I_OFFER</div>
+            <h2 className="syne" style={{fontSize:'clamp(2rem,4vw,3.5rem)',fontWeight:800}}>Services</h2>
+            <p style={{color:'var(--muted)',marginTop:'1rem',fontSize:'1rem',maxWidth:'480px',margin:'1rem auto 0'}}>End-to-end digital solutions from concept to deployment &mdash; and beyond.</p>
+          </div>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'1.5rem'}} className="services-grid">
+            {SERVICES.map((s,i)=>(
+              <div key={s.title} className="reveal"
+                style={{background:'var(--card)',border:'1px solid var(--border)',borderRadius:'16px',padding:'2rem',position:'relative',overflow:'hidden',transition:'border-color 0.3s'}}
+                onMouseEnter={e=>{e.currentTarget.style.borderColor=s.color+'55';}}
+                onMouseLeave={e=>{e.currentTarget.style.borderColor='var(--border)';}}>
+                <div style={{width:'52px',height:'52px',borderRadius:'12px',background:`${s.color}18`,display:'flex',alignItems:'center',justifyContent:'center',fontSize:'1.5rem',marginBottom:'1.25rem'}}>{s.icon}</div>
+                <h3 className="syne" style={{fontSize:'1.05rem',fontWeight:700,marginBottom:'0.65rem',color:'var(--text)'}}>{s.title}</h3>
+                <p style={{fontSize:'0.88rem',color:'var(--muted)',lineHeight:1.7}}>{s.desc}</p>
+                <div style={{position:'absolute',bottom:0,right:0,width:'60px',height:'60px',background:`${s.color}08`,borderTopLeftRadius:'20px'}}/>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* IT SUPPORT SPOTLIGHT */}
+      <section style={{padding:'5rem 2rem',background:'var(--bg2)',position:'relative',overflow:'hidden'}}>
+        <div style={{maxWidth:'1100px',margin:'0 auto'}}>
+          <div style={{background:'linear-gradient(135deg,var(--card) 0%,var(--card2) 100%)',border:'1px solid var(--border)',borderRadius:'24px',padding:'3rem',position:'relative',overflow:'hidden'}}>
+            <div style={{position:'absolute',top:'-40px',right:'-40px',width:'200px',height:'200px',borderRadius:'50%',background:'radial-gradient(circle,rgba(255,107,157,0.12) 0%,transparent 70%)'}}/>
+            <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'3rem',alignItems:'center'}} className="it-support-grid">
+              <div className="reveal-left">
+                <div className="mono" style={{fontSize:'0.75rem',color:'var(--pink)',letterSpacing:'0.1em',marginBottom:'0.75rem'}}>// IT_SUPPORT</div>
+                <h2 className="syne" style={{fontSize:'2.5rem',fontWeight:800,marginBottom:'1rem'}}>Full IT Support<br/><span style={{color:'var(--pink)'}}>Specialist</span></h2>
+                <p style={{color:'var(--muted)',lineHeight:1.8,marginBottom:'1.5rem'}}>From diagnosing hardware failures to setting up enterprise networks, I handle the complete spectrum of IT support. Whether you're a startup or an established business &mdash; your tech runs smoothly with me on the job.</p>
+                <div style={{display:'flex',flexDirection:'column',gap:'12px'}}>
+                  {['On-site & remote support available','Hardware repair & component replacement','Network design, setup & troubleshooting','Operating system install, repair & recovery','Virus/malware removal & prevention','CCTV, printer & peripheral setup'].map(item=>(
+                    <div key={item} style={{display:'flex',alignItems:'center',gap:'10px',fontSize:'0.9rem',color:'var(--text)'}}>
+                      <span style={{color:'var(--pink)',fontSize:'1rem'}}>&#10003;</span>{item}
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="reveal-right">
+                <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'12px'}}>
+                  {[{icon:'🖥️',t:'Hardware',d:'Desktops, laptops, servers'},
+                    {icon:'🌐',t:'Networking',d:'LANs, WiFi, VPNs, routers'},
+                    {icon:'🔧',t:'Repair',d:'Component-level troubleshooting'},
+                    {icon:'🛡️',t:'Security',d:'Antivirus, firewalls, updates'},
+                    {icon:'💾',t:'Data Recovery',d:'HDD/SSD data restoration'},
+                    {icon:'📞',t:'Remote Help',d:'TeamViewer, AnyDesk support'}].map(item=>(
+                    <div key={item.t} style={{background:'rgba(255,107,157,0.06)',border:'1px solid rgba(255,107,157,0.15)',borderRadius:'12px',padding:'1.25rem',textAlign:'center'}}>
+                      <div style={{fontSize:'1.8rem',marginBottom:'0.5rem'}}>{item.icon}</div>
+                      <div className="syne" style={{fontSize:'0.9rem',fontWeight:700,color:'var(--text)',marginBottom:'4px'}}>{item.t}</div>
+                      <div style={{fontSize:'0.75rem',color:'var(--muted)'}}>{item.d}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact" style={{padding:'6rem 2rem',position:'relative',overflow:'hidden'}}>
+        <div style={{position:'absolute',bottom:0,left:'50%',transform:'translateX(-50%)',width:'800px',height:'400px',background:'radial-gradient(ellipse,rgba(0,245,212,0.04) 0%,transparent 70%)'}}/>
+        <div style={{maxWidth:'900px',margin:'0 auto'}}>
+          <div className="reveal" style={{textAlign:'center',marginBottom:'4rem'}}>
+            <div className="mono" style={{fontSize:'0.78rem',color:'var(--teal)',letterSpacing:'0.15em',marginBottom:'0.75rem'}}>// CONTACT</div>
+            <h2 className="syne" style={{fontSize:'clamp(2rem,4vw,3.5rem)',fontWeight:800}}>Let's Build Together</h2>
+            <p style={{color:'var(--muted)',marginTop:'1rem',fontSize:'1rem'}}>Have a project? Need IT help? I respond within 24 hours.</p>
+          </div>
+          <div style={{display:'grid',gridTemplateColumns:'1fr 1.6fr',gap:'3rem',alignItems:'start'}} className="contact-grid">
+            <div className="reveal-left">
+              <div style={{display:'flex',flexDirection:'column',gap:'1.5rem'}}>
+                {[
+                  {icon:'📧',label:'Email',val:'albertakuama885@gmail.com',color:'var(--teal)',href:'mailto:albertakuama885@gmail.com?subject=Hello Albert - Portfolio Inquiry'},
+                  {icon:'📱',label:'Phone / WhatsApp',val:'0552686638',color:'var(--gold)',href:'https://wa.me/233552686638?text=Hi Albert! I saw your portfolio and I\'d like to discuss a project.'},
+                  {icon:'📍',label:'Location',val:'Accra Sowutuom, Ghana',color:'var(--pink)',href:null},
+                  {icon:'💼',label:'Freelance',val:'Available for projects',color:'#7c5cfc',href:null}
+                ].map(c=>(
+                  <div key={c.label} style={{display:'flex',gap:'1rem',alignItems:'flex-start'}}>
+                    <div style={{width:'44px',height:'44px',borderRadius:'10px',background:'var(--card)',border:'1px solid var(--border)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'1.2rem',flexShrink:0}}>{c.icon}</div>
+                    <div>
+                      <div style={{fontSize:'0.75rem',color:'var(--muted)',fontFamily:'Space Mono',marginBottom:'3px'}}>{c.label}</div>
+                      {c.href
+                        ? <a href={c.href} target="_blank" rel="noopener noreferrer" style={{fontSize:'0.9rem',color:c.color,fontWeight:500,textDecoration:'none',borderBottom:`1px solid ${c.color}44`,transition:'border-color 0.2s'}}
+                            onMouseEnter={e=>e.currentTarget.style.borderColor=c.color}
+                            onMouseLeave={e=>e.currentTarget.style.borderColor=`${c.color}44`}>
+                            {c.val}
+                          </a>
+                        : <div style={{fontSize:'0.9rem',color:'var(--text)',fontWeight:500}}>{c.val}</div>
+                      }
+                    </div>
+                  </div>
+                ))}
+                <div style={{marginTop:'1rem'}}>
+                  <div className="mono" style={{fontSize:'0.72rem',color:'var(--muted)',letterSpacing:'0.1em',marginBottom:'0.75rem'}}>FIND ME ON</div>
+                  <div style={{display:'flex',gap:'10px',flexWrap:'wrap'}}>
+                    {['GitHub','LinkedIn','Twitter','Dev.to'].map(s=>(
+                      <a key={s} href="#" style={{background:'var(--card)',border:'1px solid var(--border)',color:'var(--muted)',padding:'8px 14px',borderRadius:'8px',textDecoration:'none',fontSize:'0.78rem',fontFamily:'Space Mono',transition:'all 0.2s'}}
+                        onMouseEnter={e=>{e.currentTarget.style.color='var(--teal)';e.currentTarget.style.borderColor='rgba(0,245,212,0.3)';}}
+                        onMouseLeave={e=>{e.currentTarget.style.color='var(--muted)';e.currentTarget.style.borderColor='var(--border)';}}>
+                        {s}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="reveal-right">
+              <form onSubmit={e=>e.preventDefault()} style={{background:'var(--card)',border:'1px solid var(--border)',borderRadius:'16px',padding:'2rem',display:'flex',flexDirection:'column',gap:'1rem'}}>
+                <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'1rem'}} className="form-name-email">
+                  <div>
+                    <label className="mono" style={{fontSize:'0.72rem',color:'var(--muted)',letterSpacing:'0.08em',display:'block',marginBottom:'8px'}}>YOUR NAME</label>
+                    <input required value={contactForm.name} onChange={e=>setContactForm(p=>({...p,name:e.target.value}))} placeholder="John Doe" style={{width:'100%',background:'var(--bg)',border:'1px solid var(--border)',borderRadius:'8px',padding:'12px 14px',color:'var(--text)',fontSize:'0.9rem',outline:'none',fontFamily:'DM Sans'}}
+                      onFocus={e=>e.currentTarget.style.borderColor='rgba(0,245,212,0.5)'}
+                      onBlur={e=>e.currentTarget.style.borderColor='var(--border)'}/>
+                  </div>
+                  <div>
+                    <label className="mono" style={{fontSize:'0.72rem',color:'var(--muted)',letterSpacing:'0.08em',display:'block',marginBottom:'8px'}}>EMAIL / NUMBER</label>
+                    <input required type="email" value={contactForm.email} onChange={e=>setContactForm(p=>({...p,email:e.target.value}))} placeholder="john@email.com" style={{width:'100%',background:'var(--bg)',border:'1px solid var(--border)',borderRadius:'8px',padding:'12px 14px',color:'var(--text)',fontSize:'0.9rem',outline:'none',fontFamily:'DM Sans'}}
+                      onFocus={e=>e.currentTarget.style.borderColor='rgba(0,245,212,0.5)'}
+                      onBlur={e=>e.currentTarget.style.borderColor='var(--border)'}/>
+                  </div>
+                </div>
+                <div>
+                  <label className="mono" style={{fontSize:'0.72rem',color:'var(--muted)',letterSpacing:'0.08em',display:'block',marginBottom:'8px'}}>PHONE / WHATSAPP <span style={{color:'var(--border)'}}>— optional</span></label>
+                  <input value={contactForm.phone} onChange={e=>setContactForm(p=>({...p,phone:e.target.value}))} placeholder="+233 XX XXX XXXX" style={{width:'100%',background:'var(--bg)',border:'1px solid var(--border)',borderRadius:'8px',padding:'12px 14px',color:'var(--text)',fontSize:'0.9rem',outline:'none',fontFamily:'DM Sans'}}
+                    onFocus={e=>e.currentTarget.style.borderColor='rgba(245,197,24,0.5)'}
+                    onBlur={e=>e.currentTarget.style.borderColor='var(--border)'}/>
+                </div>
+                <div>
+                  <label className="mono" style={{fontSize:'0.72rem',color:'var(--muted)',letterSpacing:'0.08em',display:'block',marginBottom:'8px'}}>SUBJECT</label>
+                  <input required value={contactForm.subject} onChange={e=>setContactForm(p=>({...p,subject:e.target.value}))} placeholder="Project inquiry / IT Support request" style={{width:'100%',background:'var(--bg)',border:'1px solid var(--border)',borderRadius:'8px',padding:'12px 14px',color:'var(--text)',fontSize:'0.9rem',outline:'none',fontFamily:'DM Sans'}}
+                    onFocus={e=>e.currentTarget.style.borderColor='rgba(0,245,212,0.5)'}
+                    onBlur={e=>e.currentTarget.style.borderColor='var(--border)'}/>
+                </div>
+                <div>
+                  <label className="mono" style={{fontSize:'0.72rem',color:'var(--muted)',letterSpacing:'0.08em',display:'block',marginBottom:'8px'}}>MESSAGE</label>
+                  <textarea required rows={5} value={contactForm.message} onChange={e=>setContactForm(p=>({...p,message:e.target.value}))} placeholder="Tell me about your project or issue..." style={{width:'100%',background:'var(--bg)',border:'1px solid var(--border)',borderRadius:'8px',padding:'12px 14px',color:'var(--text)',fontSize:'0.9rem',outline:'none',resize:'vertical',fontFamily:'DM Sans',lineHeight:1.6}}
+                    onFocus={e=>e.currentTarget.style.borderColor='rgba(0,245,212,0.5)'}
+                    onBlur={e=>e.currentTarget.style.borderColor='var(--border)'}/>
+                </div>
+                <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'10px'}}>
+                  <button type="button" onClick={e=>handleContact(e,'email')} disabled={!contactForm.name||!contactForm.email||!contactForm.subject||!contactForm.message}
+                    style={{background:'var(--teal)',color:'var(--bg)',border:'none',borderRadius:'10px',padding:'14px',fontFamily:'Space Mono',fontSize:'0.85rem',fontWeight:700,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:'8px',transition:'transform 0.2s,box-shadow 0.2s',boxShadow:'0 4px 20px rgba(0,245,212,0.25)',opacity:(!contactForm.name||!contactForm.email||!contactForm.subject||!contactForm.message)?0.5:1}}
+                    onMouseEnter={e=>{e.currentTarget.style.transform='translateY(-2px)';e.currentTarget.style.boxShadow='0 8px 28px rgba(0,245,212,0.4)';}}
+                    onMouseLeave={e=>{e.currentTarget.style.transform='translateY(0)';e.currentTarget.style.boxShadow='0 4px 20px rgba(0,245,212,0.25)';}}>
+                    📧 Send via Email
+                  </button>
+                  <button type="button" onClick={e=>handleContact(e,'whatsapp')} disabled={!contactForm.name||!contactForm.subject||!contactForm.message}
+                    style={{background:'#25D366',color:'#fff',border:'none',borderRadius:'10px',padding:'14px',fontFamily:'Space Mono',fontSize:'0.85rem',fontWeight:700,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:'8px',transition:'transform 0.2s,box-shadow 0.2s',boxShadow:'0 4px 20px rgba(37,211,102,0.25)',opacity:(!contactForm.name||!contactForm.subject||!contactForm.message)?0.5:1}}
+                    onMouseEnter={e=>{e.currentTarget.style.transform='translateY(-2px)';e.currentTarget.style.boxShadow='0 8px 28px rgba(37,211,102,0.4)';}}
+                    onMouseLeave={e=>{e.currentTarget.style.transform='translateY(0)';e.currentTarget.style.boxShadow='0 4px 20px rgba(37,211,102,0.25)';}}>
+                    💬 Send via WhatsApp
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer style={{borderTop:'1px solid var(--border)',padding:'2rem',textAlign:'center',background:'var(--bg2)'}}>
+        <div className="syne" style={{fontSize:'1.5rem',fontWeight:800,marginBottom:'0.5rem'}}>
+          <span style={{color:'var(--teal)'}}>A</span>lbert <span style={{color:'var(--teal)'}}>A</span>kuamoah
+        </div>
+        <p className="mono" style={{fontSize:'0.78rem',color:'var(--muted)',marginBottom:'1rem'}}>Frontend Dev &middot; Backend Engineer &middot; IT Support Specialist</p>
+        <p style={{fontSize:'0.82rem',color:'var(--muted)'}}>
+          Designed &amp; built with &#10084;&#65039; in Accra, Ghana &middot; {new Date().getFullYear()}
+        </p>
+        <div style={{marginTop:'1rem',fontSize:'0.78rem',color:'var(--border)',fontFamily:'Space Mono'}}>
+          React &middot; Node.js &middot; Passion
+        </div>
+      </footer>
+    </>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<Portfolio/>);
+</script>
+</body>
+</html>
